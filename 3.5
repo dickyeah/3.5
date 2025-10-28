@@ -1,0 +1,52 @@
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# --- Konstanta Sistem (Problem 3.5) ---
+# Frekuensi alami
+omega_n = 20.0 # rad/s
+# Frekuensi gaya paksa
+omega = 20.1 # rad/s
+# Perpindahan statik (delta_st = F0/k = -400/4000)
+delta_st = -0.1
+
+# Hitung amplitudo respons steady-state (X_p)
+X_p = delta_st / (1 - (omega/omega_n)**2)
+
+# Define the time array from 0.1 to 5 with a step of 0.1
+t = np.arange(0.1, 5.1, 0.1)
+
+# --- Respons Total x(t) = A1*cos(w_n*t) + A2*sin(w_n*t) + X_p*cos(w*t) ---
+
+# Partikular (Steady-state) response
+x_p = X_p * np.cos(omega * t)
+
+# Case 3.5 a: x0 = 0.1 m, xdot0 = 0 m/s
+A1_a = 10.075 - X_p
+A2_a = 0.0
+x_a = A1_a * np.cos(omega_n * t) + A2_a * np.sin(omega_n * t) + x_p
+
+# Case 3.5 b: x0 = 0 m, xdot0 = 10 m/s
+A1_b = 9.975 - X_p
+A2_b = 0.5
+x_b = A1_b * np.cos(omega_n * t) + A2_b * np.sin(omega_n * t) + x_p
+
+# Case 3.5 c: x0 = 0.1 m, xdot0 = 10 m/s
+A1_c = 10.075 - X_p
+A2_c = 0.5
+x_c = A1_c * np.cos(omega_n * t) + A2_c * np.sin(omega_n * t) + x_p
+
+# Plotting the results
+plt.figure(figsize=(12, 6))
+plt.plot(t, x_a, label='3.5 a: $x_0=0.1, \\dot{x}_0=0$')
+plt.plot(t, x_b, label='3.5 b: $x_0=0, \\dot{x}_0=10$')
+plt.plot(t, x_c, label='3.5 c: $x_0=0.1, \\dot{x}_0=10$')
+
+plt.title('Respon Total Sistem Pegas-Massa (Beating) ($\omega_n=20$ rad/s, $\omega=20.1$ rad/s)')
+plt.xlabel('Waktu $t$ (s)')
+plt.ylabel('Perpindahan $x(t)$ (m)')
+plt.grid(True, linestyle='--')
+plt.legend(loc='upper left')
+plt.tight_layout()
+
+plt.show() # Tampilkan plot
